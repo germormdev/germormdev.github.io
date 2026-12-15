@@ -22,7 +22,9 @@ T = {
     title="Company",                                            # fleet_title
     free_note="The driver's journal is free for a single driver, with no ads. Paid plans are only for a company — an owner with several trucks and drivers.",
     lead="For drivers, VecturaBook is free — journal, trips, refuels, PDF reports — as it has always been. "
-         "New in version 2.8.2: Company — for the owner of a small company.",
+         "Company — for the owner of a small company. "
+         "New in version 2.8.5: \"Status notifications\" (off by default) and the \"Diary\" by day; "
+         "on iPhone — all of Company, as on Android: \"Send a job\", \"Attach document for driver\", \"Diary\", \"Price\", \"Driver statuses\".",
     owner_h="For the company owner",
     owner=[
         ("fa-building", "<strong>Create a company</strong> right in the app: email, the code from the email, the company name."),  # fleet_create
@@ -56,7 +58,9 @@ T = {
     title="Фирма",                                            # fleet_title
     free_note="Журнал водителя для одиночного водителя — бесплатно и без рекламы. Платные тарифы — только для фирмы: владельца с несколькими машинами и водителями.",
     lead="Для водителя VecturaBook бесплатна — журнал, рейсы, заправки, отчёты PDF, как и была. "
-         "Новое в версии 2.8.2 — «Фирма» для владельца небольшой фирмы.",
+         "«Фирма» — для владельца небольшой фирмы. "
+         "Новое в версии 2.8.5: «Уведомления о статусах» (по умолчанию выключены) и «Дневник» по дням; "
+         "на iPhone — вся «Фирма», как на Android: «Отправить задание», «Приложить документ для водителя», «Дневник», «Цена», «Статусы водителей».",
     owner_h="Владельцу фирмы",
     owner=[
         ("fa-building", "<strong>Завести фирму</strong> можно прямо в программе: почта, код из письма, название фирмы."),
@@ -90,7 +94,9 @@ T = {
     title="החברה",                                            # fleet_title
     free_note="יומן הנהג חינמי לנהג יחיד, בלי פרסומות. חבילות בתשלום — רק לחברה: בעלים עם כמה משאיות ונהגים.",
     lead="לנהג VecturaBook חינמית — יומן, נסיעות, תדלוקים, דוחות PDF — כמו תמיד. "
-         "חדש בגרסה 2.8.2: «החברה» — לבעלים של חברה קטנה.",
+         "«החברה» — לבעלים של חברה קטנה. "
+         "חדש בגרסה 2.8.5: «התראות על סטטוסים» (כבויות כברירת מחדל) ו«יומן» לפי ימים; "
+         "ב-iPhone — «החברה» כולה, כמו ב-Android: «שלח משימה», «צרף מסמך לנהג», «יומן», «מחיר», «סטטוסי נהגים».",
     owner_h="לבעלים של החברה",
     owner=[
         ("fa-building", "<strong>פתח חברה</strong> — ישירות באפליקציה: דוא״ל, הקוד מהמייל, שם החברה."),
@@ -162,7 +168,7 @@ def section(lang):
         '                        <tr class="border-t border-gray-200"><td class="px-1.5 md:px-3 py-2 align-top">%s</td>%s</tr>' % (
             t["tier"].format(n=n), "".join(cell(t, p, n * EUR[p], '') for p in EUR))
         for n in TIERS)
-    return f'''<!-- fleet:begin — раздел «Фирма» (German 18.11.2026, 2.8.2; название — 01.12.2026). Не править руками: fleet_section.py -->
+    return f'''<!-- fleet:begin — раздел «Фирма» (German 18.11.2026, 2.8.2; название — 01.12.2026; новое — 2.8.5). Не править руками: fleet_section.py -->
     <section id="fleet" data-fleet="{lang}" class="container mx-auto px-6 mb-14 max-w-4xl">
         <div class="bg-white border border-gray-200 rounded-2xl p-4 md:p-8 shadow-sm">
             <h2 class="text-3xl font-bold text-gray-900 mb-4 pb-2 border-b-2 border-orange-500 inline-block"><i class="fa-solid fa-truck-ramp-box text-orange-500" aria-hidden="true"></i> {t["title"]}</h2>
