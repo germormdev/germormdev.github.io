@@ -3,7 +3,7 @@
 ## ИСТОЧНИК — NAS (слово German 04.10.2026)
 
 Источник витрины — bare-репозиторий `/volume1/Gromoz/VecturaSite/Git/VecturaSite.git` на NAS, рабочий клон — `/volume1/Gromoz/VecturaSite/work`.
-Любое устройство клонирует оттуда (`ssh://Gromoz@192.168.50.21/volume1/Gromoz/VecturaSite/Git/VecturaSite.git`, ПК — `F:\VecturaSite`,
+Любое устройство клонирует оттуда (`ssh://Claude@192.168.50.21/volume1/Gromoz/VecturaSite/Git/VecturaSite.git`, ПК — `F:\VecturaSite`,
 мак — `~/dev/vecturasite`) и пушит в `main` обратно. Хук `post-receive` на NAS подтягивает рабочий клон и `Y:\VecturaBook\Site` (копия для
 просмотра) и отправляет `main` на GitHub Pages (`germormdev/germormdev.github.io`, домен `vecturabook.com`) ключом, который лежит только
 на NAS (`/volume1/secrets/github`). Не ушло на GitHub — пуш в NAS всё равно принят, причина в `VecturaSite/github-push.log`, повтор:
