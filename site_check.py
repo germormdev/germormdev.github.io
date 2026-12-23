@@ -130,10 +130,12 @@ FORBIDDEN = [
     ("אינם מועלים לשרתים שלנו", "«не уходит на наши серверы»"),
 ]
 
-# Кто и как делает программу, на витрине не пишется; «Фирме нужен интернет» — только «для управления фирмой».
-AUTHORSHIP = ["by a driver", "by one driver", "working truck driver", "vecturabook alone", "company needs", "company does<", "водителем для водителей",
-              "пишет один", "vecturabook один", "дальнобойщиком", "«фирме» нужен", "«фирме» он нужен", "על ידי נהג", "vecturabook לבד",
-              "החברה צריכה אינטרנט", "אינטרנט במשמרת, החברה כן"]
+# Как сделана программа (один, руками, с ИИ, командой), на витрине не пишется; что её сделал водитель для водителей — пишется.
+# «Фирме нужен интернет» — только «для управления фирмой».
+HOW_MADE = ["by one driver", "vecturabook alone", "no team", "with ai", "written by hand", "made by hand", "company needs", "company does<",
+            "пишет один", "vecturabook один", "в одиночку", "с ии", "нейросет", "«фирме» нужен", "«фирме» он нужен",
+            "נהג אחד", "vecturabook לבד", "בינה מלאכותית", "החברה צריכה אינטרנט", "אינטרנט במשמרת, החברה כן"]
+MADE_BY_DRIVER = {"index.html": "by a driver for drivers", "ru.html": "водителем для водителей", "he.html": "על ידי נהג עבור נהגים"}
 
 LOCAL = None
 if "--local" in sys.argv:
@@ -664,13 +666,16 @@ for p in PAGES:
     found = [a for a in DEAD_ADDRESSES if a.lower() in raw.lower()]
     say(not found, "%s %s" % (p, "чисто" if not found else "МЁРТВЫЙ АДРЕС: " + ", ".join(found)))
 
-print("\n[5.2] не написано, кто и как делает программу; про интернет — «для управления фирмой» (German 23.12.2026)")
+print("\n[5.2] не написано, как сделана программа; «сделано водителем для водителей» на месте; про интернет — «для управления фирмой» (German 23.12.2026)")
 for p in PAGES:
     raw = RAW.get(p)
     if raw is None:
         continue
-    found = [a for a in AUTHORSHIP if a in raw.lower()]
-    say(not found, "%s %s" % (p, "чисто" if not found else "ВЕРНУЛОСЬ: " + "; ".join(found)))
+    found = [a for a in HOW_MADE if re.search(r"(?<!\w)" + re.escape(a), raw.lower())]
+    say(not found, "%s %s" % (p, "чисто" if not found else "ЛИШНЕЕ: " + "; ".join(found)))
+    want = MADE_BY_DRIVER.get(p)
+    if want:
+        say(want in raw.lower(), "%s «%s» %s" % (p, want, "есть" if want in raw.lower() else "ПРОПАЛО"))
 
 print("\n[6] ни одного заголовка без содержимого")
 for p in PAGES:
