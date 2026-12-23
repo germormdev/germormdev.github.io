@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com/firebasejs/10.13.0/ https://www.googletagmanager.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https:; media-src 'self'; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://api.github.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://www.youtube-nocookie.com https://cargolog-28bdd.firebaseapp.com https://apis.google.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VecturaBook — Digital Logbook for Truck Drivers</title>
+    <title>VecturaBook — Logbook for Truck Drivers and Transport Companies</title>
     <script src="analytics.js"></script>
     <script src="brand.js" defer></script>
     <link rel="stylesheet" href="promo.css">
     <script src="promo.js" defer></script>
     <script src="features-pdf.js" defer></script>
-    <meta name="description" content="Free logbook app for truck drivers: trips, shifts, refuelling, cargo and containers. Works offline, no registration, no ads. Android and iPhone, 29 languages.">
+    <meta name="description" content="Logbook for truck drivers with any cargo — trips, shifts, refuels, PDF reports, works offline — and a program for the owner of a small transport company. Android, iPhone, 29 languages.">
     <link rel="canonical" href="https://vecturabook.com/">
     <link rel="alternate" hreflang="en" href="https://vecturabook.com/">
     <link rel="alternate" hreflang="ru" href="https://vecturabook.com/ru.html">
@@ -21,7 +21,7 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="VecturaBook">
     <meta property="og:title" content="VecturaBook">
-    <meta property="og:description" content="Logbook for truck drivers: trips, shifts, refuelling, cargo and containers. Android and iPhone app and the online program my.vecturabook.com, 29 languages.">
+    <meta property="og:description" content="Logbook for truck drivers with any cargo and a program for the owner of a small transport company. Android and iPhone app and the online program my.vecturabook.com, 29 languages.">
     <meta property="og:url" content="https://vecturabook.com/">
     <meta property="og:image" content="https://vecturabook.com/og-icon.png">
     <meta property="og:image:type" content="image/png">
@@ -33,7 +33,7 @@
     <meta property="og:locale:alternate" content="he_IL">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="VecturaBook">
-    <meta name="twitter:description" content="Logbook for truck drivers: trips, shifts, refuelling, cargo and containers. Android and iPhone app and the online program my.vecturabook.com, 29 languages.">
+    <meta name="twitter:description" content="Logbook for truck drivers with any cargo and a program for the owner of a small transport company. Android and iPhone app and the online program my.vecturabook.com, 29 languages.">
     <meta name="twitter:image" content="https://vecturabook.com/og-icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -250,11 +250,11 @@
     <header class="container mx-auto px-6 pt-12 pb-8 text-center">
         <!-- Hero title — редактируемый через site_content/{locale}.hero.title_html -->
         <h1 id="content-hero-title" class="text-4xl md:text-6xl font-extrabold text-gray-900 mb-6 tracking-tight">
-            Digital Logbook <br><span class="text-orange-500">for Truck Drivers</span>
+            Logbook for Truck Drivers <br><span class="text-orange-500">and Company Management</span>
         </h1>
         <!-- Hero subtitle — редактируемый через site_content/{locale}.hero.subtitle -->
         <p id="content-hero-subtitle" class="text-lg md:text-xl text-gray-600 mb-10 max-w-2xl mx-auto">
-            Free truck driver logbook app. Track trips, shifts, refueling, cargo, and containers. Works offline. No registration. No ads. Your data stays on your phone, and nothing is sent anywhere unless you switch it on yourself.
+            Any cargo: containers, refrigerated loads, tankers, flatbeds, car transporters, tippers, oversized loads. The driver's journal — trips, shifts, refuels, PDF reports — works offline, without registration or ads, and its data stays on the phone until you switch sending on yourself. Company — drivers, trucks and jobs for the owner — needs internet and an account.
         </p>
         <!-- free:begin — из fleet_section.py, руками не править -->
         <p class="inline-flex items-center gap-2 text-base md:text-lg text-green-800 bg-green-50 border border-green-200 rounded-2xl px-4 py-2 mb-8 max-w-2xl mx-auto" data-free-note><i class="fa-solid fa-circle-check text-green-600" aria-hidden="true"></i><span>The driver's journal is free for a single driver, with no ads. Paid plans are only for a company — an owner with several trucks and drivers.<br><strong data-beta-note>Company: beta testing — free for now.</strong></span></p>
@@ -400,7 +400,7 @@
                 </div>
                 <div>
                     <div class="stat-num">100%</div>
-                    <div class="stat-cap">offline</div>
+                    <div class="stat-cap">journal offline</div>
                 </div>
             </div>
         </div>
@@ -471,8 +471,8 @@
                     <h2 id="reasons" class="text-2xl font-bold text-gray-900 mb-6">Why drivers choose VecturaBook</h2>
                     <!-- Reasons — редактируемые через site_content/{locale}.reasons -->
                     <ul id="content-reasons" class="space-y-3 text-lg text-gray-700">
-                        <li><i class="fa-solid fa-check text-orange-500 mr-2"></i> <strong>Works offline</strong> — no internet needed during shift</li>
-                        <li><i class="fa-solid fa-check text-orange-500 mr-2"></i> <strong>No registration</strong> — open the app, start working</li>
+                        <li><i class="fa-solid fa-check text-orange-500 mr-2"></i> <strong>Works offline</strong> — the driver's journal needs no internet during a shift; Company does</li>
+                        <li><i class="fa-solid fa-check text-orange-500 mr-2"></i> <strong>No registration</strong> — open the driver's journal and start working</li>
                         <li><i class="fa-solid fa-check text-orange-500 mr-2"></i> <strong>No ads</strong> — ever</li>
                         <li><i class="fa-solid fa-check text-orange-500 mr-2"></i> <strong>Fast</strong> — designed for quick input at the dock</li>
                         <li><i class="fa-solid fa-check text-orange-500 mr-2"></i> <strong>29 languages</strong> — most of Europe covered</li>
@@ -487,7 +487,7 @@
                         <li><i class="fa-solid fa-microchip text-gray-400 mr-2"></i> Android 7.0+ (API 24)</li>
                         <li><i class="fa-solid fa-microchip text-gray-400 mr-2"></i> iPhone: iOS 17+</li>
                         <li><i class="fa-solid fa-mobile-screen text-gray-400 mr-2"></i> ~36 MB download from Google Play</li>
-                        <li><i class="fa-solid fa-wifi text-gray-400 mr-2"></i> Offline-first — works without internet</li>
+                        <li><i class="fa-solid fa-wifi text-gray-400 mr-2"></i> The driver's journal works without internet; Company needs it</li>
                         <li><i class="fa-solid fa-database text-gray-400 mr-2"></i> Data stored locally on device</li>
                         <li><i class="fa-solid fa-chart-line text-gray-400 mr-2"></i> Optional: Firebase Analytics (anonymous)</li>
                         <li><i class="fa-solid fa-sliders text-gray-400 mr-2"></i> Optional: diagnostic channel — three switches (activity logs / trip database / container number photos), all off by default</li>
@@ -499,7 +499,7 @@
                 <h2 class="text-2xl font-bold text-gray-900 mb-4">Who is it for</h2>
                 <!-- Audience — редактируемая через site_content/{locale}.audience -->
                 <p id="content-audience" class="text-lg text-gray-700 leading-relaxed">
-                    Truck drivers who drive for employers and want a simple, fast way to log their work without filling out paper forms.
+                    Truck drivers with any cargo who want a simple, fast way to log their work without paper forms, and owners of small transport companies who want their drivers, trucks and trips in one place.
                 </p>
             </div>
 
