@@ -130,6 +130,11 @@ FORBIDDEN = [
     ("אינם מועלים לשרתים שלנו", "«не уходит на наши серверы»"),
 ]
 
+# Кто и как делает программу, на витрине не пишется; «Фирме нужен интернет» — только «для управления фирмой».
+AUTHORSHIP = ["by a driver", "by one driver", "working truck driver", "vecturabook alone", "company needs", "company does<", "водителем для водителей",
+              "пишет один", "vecturabook один", "дальнобойщиком", "«фирме» нужен", "«фирме» он нужен", "על ידי נהג", "vecturabook לבד",
+              "החברה צריכה אינטרנט", "אינטרנט במשמרת, החברה כן"]
+
 LOCAL = None
 if "--local" in sys.argv:
     LOCAL = sys.argv[sys.argv.index("--local") + 1]
@@ -658,6 +663,14 @@ for p in PAGES:
         continue
     found = [a for a in DEAD_ADDRESSES if a.lower() in raw.lower()]
     say(not found, "%s %s" % (p, "чисто" if not found else "МЁРТВЫЙ АДРЕС: " + ", ".join(found)))
+
+print("\n[5.2] не написано, кто и как делает программу; про интернет — «для управления фирмой» (German 23.12.2026)")
+for p in PAGES:
+    raw = RAW.get(p)
+    if raw is None:
+        continue
+    found = [a for a in AUTHORSHIP if a in raw.lower()]
+    say(not found, "%s %s" % (p, "чисто" if not found else "ВЕРНУЛОСЬ: " + "; ".join(found)))
 
 print("\n[6] ни одного заголовка без содержимого")
 for p in PAGES:
