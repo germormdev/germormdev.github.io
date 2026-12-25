@@ -49,7 +49,7 @@ T = {
     h1a="FleetDesk", h1b="фирма на большом экране",
     lead="Фирма, заведённая в VecturaBook, открывается на компьютере: машины, водители, задания и статусы в одном окне. "
          "Водители по-прежнему работают в VecturaBook на телефоне. Сделано водителем для водителей.",
-    beta="Бета-тестирование, пока бесплатно.", win="Скачать для Windows", deb="Скачать для Linux", mb="МБ",
+    beta="Бета-тестирование, пока бесплатно.", win="Скачать для Windows", deb="Скачать для Linux", mb="МБ", point=",",
     under="Версия {v}. Windows 10 и 11, 64-разрядная. Debian 12, Ubuntu 22.04 и новее.",
     feat_h="Что есть в окне",
     feats=[("fa-truck", "Машины", "Все машины одним списком: водитель, прицеп, текущее задание, куда едет и последний статус."),
@@ -111,7 +111,7 @@ def button(kind, t, primary):
     look = "bg-orange-500 hover:bg-orange-600 text-white" if primary else "border-2 border-orange-500 text-orange-600 hover:bg-orange-500 hover:text-gray-900"
     icon = "fa-windows" if kind == "win" else "fa-linux"
     return (f'<a href="{WHERE}{name}" data-fleetdesk="{kind}" class="inline-flex items-center gap-2 {look} font-semibold py-3 px-7 rounded-full transition">'
-            f'<i class="fa-brands {icon}" aria-hidden="true"></i> {e(t[kind])} <span dir="ltr">({size / 1e6:.1f} {t["mb"]})</span></a>')
+            f'<i class="fa-brands {icon}" aria-hidden="true"></i> {e(t[kind])} <span dir="ltr">({f"{size / 1e6:.1f}".replace(".", t.get("point", "."))} {t["mb"]})</span></a>')
 
 
 def body(lang):

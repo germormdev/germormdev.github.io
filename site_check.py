@@ -649,6 +649,8 @@ for p, (lang, warn) in DESK.items():
     if 'lang="%s"' % lang not in raw: bad.append("язык страницы не %s" % lang)
     if len(links) != 2 or len(vers) != 1: bad.append("ссылок %d, версий %s" % (len(links), sorted(vers)))
     if "SmartScreen" not in raw or warn not in raw: bad.append("не сказано про предупреждение Windows")
+    sizes = re.findall(r"\((\d+([.,])\d+) (?:MB|МБ)\)", raw)
+    if len(sizes) != 2 or {x[1] for x in sizes} != {"," if lang == "ru" else "."}: bad.append("размеры %s" % [x[0] for x in sizes])
     if len(re.findall(r'src="fleetdesk/%s-\d\.jpg"' % lang, raw)) != 4: bad.append("снимков не четыре")
     found = [a for a in HOW_MADE if re.search(r"(?<!\w)" + re.escape(a), raw.lower())]
     if found: bad.append("как сделана программа: " + ", ".join(found))
