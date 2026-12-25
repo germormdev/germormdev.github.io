@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com/firebasejs/10.13.0/ https://www.googletagmanager.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https:; media-src 'self'; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://api.github.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://www.youtube-nocookie.com https://cargolog-28bdd.firebaseapp.com https://apis.google.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FleetDesk — the dispatcher window of VecturaBook</title>
+    <script src="analytics.js"></script>
+    <script src="brand.js" defer></script>
+    <meta name="description" content="FleetDesk shows your VecturaBook company on a computer: vehicles, map, jobs, status feed, diary. Windows and Linux. Beta testing, free for now.">
+    <link rel="canonical" href="https://vecturabook.com/fleetdesk.html">
+    <link rel="alternate" hreflang="en" href="https://vecturabook.com/fleetdesk.html">
+    <link rel="alternate" hreflang="ru" href="https://vecturabook.com/fleetdesk-ru.html">
+    <link rel="alternate" hreflang="he" href="https://vecturabook.com/fleetdesk-he.html">
+    <link rel="alternate" hreflang="x-default" href="https://vecturabook.com/fleetdesk.html">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="VecturaBook">
+    <meta property="og:title" content="FleetDesk — the dispatcher window of VecturaBook">
+    <meta property="og:description" content="FleetDesk shows your VecturaBook company on a computer: vehicles, map, jobs, status feed, diary. Windows and Linux. Beta testing, free for now.">
+    <meta property="og:url" content="https://vecturabook.com/fleetdesk.html">
+    <meta property="og:image" content="https://vecturabook.com/fleetdesk/en-1.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1147">
+    <meta property="og:image:height" content="632">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="ru_RU">
+    <meta property="og:locale:alternate" content="he_IL">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="FleetDesk — the dispatcher window of VecturaBook">
+    <meta name="twitter:description" content="FleetDesk shows your VecturaBook company on a computer: vehicles, map, jobs, status feed, diary. Windows and Linux. Beta testing, free for now.">
+    <meta name="twitter:image" content="https://vecturabook.com/fleetdesk/en-1.jpg">
+<!-- Голова ниже (палитра «Манила», шрифты, значки) — та же, что у index.html. Страницу собирает один шаблон на три языка. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="pro.css">
+    <link rel="stylesheet" href="fleetdesk.css">
+    <link rel="stylesheet" href="tailwind.css">
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <nav class="container mx-auto px-6 py-4 flex flex-wrap justify-between items-center gap-y-2">
+        <a href="index.html" id="brand" class="text-2xl font-bold text-orange-500 tracking-tight">CargoLog</a>
+        <div class="flex flex-wrap items-center justify-end gap-x-4 gap-y-2">
+            <a href="https://my.vecturabook.com" target="_blank" rel="noopener"
+               class="bg-orange-500 hover:bg-orange-600 text-white text-sm font-semibold py-2 px-4 rounded-full transition">
+                Sign in
+            </a>
+            <div class="lang-switch flex items-baseline gap-4 text-sm font-medium">
+                <span class="text-orange-500 border-b-2 border-orange-500 pb-1">EN</span>
+                <a href="fleetdesk-ru.html" class="text-gray-500 hover:text-orange-500 transition">RU</a>
+                <a href="fleetdesk-he.html" class="text-gray-500 hover:text-orange-500 transition">HE</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="container mx-auto px-6 pt-10 pb-12 text-center">
+        <h1 class="text-4xl md:text-6xl font-extrabold text-gray-900 mb-6 tracking-tight">
+            <span translate="no">FleetDesk</span><br><span class="text-orange-500">your company on a big screen</span>
+        </h1>
+        <p class="text-lg md:text-xl text-gray-600 mb-4 max-w-3xl mx-auto">The company you created in VecturaBook opens on a computer: vehicles, drivers, jobs and statuses in one window. Drivers keep working in VecturaBook on their phones. Made by a driver for drivers.</p>
+        <p class="text-lg text-gray-700 font-semibold mb-8">Beta testing, free for now.</p>
+        <div class="flex flex-wrap justify-center gap-3 mb-4">
+            <a href="https://fleet.vecturabook.com/download/FleetDesk-win-x64-0.7.5-setup.exe" data-fleetdesk="win" class="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white font-semibold py-3 px-7 rounded-full transition"><i class="fa-brands fa-windows" aria-hidden="true"></i> Download for Windows <span dir="ltr">(14.6 MB)</span></a>
+            <a href="https://fleet.vecturabook.com/download/fleetdesk_0.7.5_amd64.deb" data-fleetdesk="deb" class="inline-flex items-center gap-2 border-2 border-orange-500 text-orange-600 hover:bg-orange-500 hover:text-gray-900 font-semibold py-3 px-7 rounded-full transition"><i class="fa-brands fa-linux" aria-hidden="true"></i> Download for Linux <span dir="ltr">(12.4 MB)</span></a>
+        </div>
+        <p class="pro-note mx-auto">Version 0.7.5. Windows 10 and 11, 64-bit. Debian 12 and Ubuntu 22.04 or newer. <a href="#smartscreen" class="text-orange-600 hover:underline">Windows will show a warning</a></p>
+    </header>
+
+    <section class="bg-white py-16 border-t border-gray-200">
+        <div class="container mx-auto px-6 max-w-5xl">
+            <h2 class="text-3xl font-bold text-gray-900 mb-8 pb-2 border-b-2 border-orange-500 inline-block">Screenshots</h2>
+            <p class="pro-note mb-8">The company Nordline Logistics, its drivers, clients and vehicles are fictional.</p>
+            <div class="pro-shots">
+            <figure class="pro-shot"><a href="fleetdesk/en-1.jpg" target="_blank" rel="noopener"><img src="fleetdesk/en-1.jpg" alt="Vehicles: who is on a trip, with which trailer and where to" width="1147" height="632" loading="lazy"></a><figcaption>Vehicles: who is on a trip, with which trailer and where to</figcaption></figure>
+            <figure class="pro-shot"><a href="fleetdesk/en-2.jpg" target="_blank" rel="noopener"><img src="fleetdesk/en-2.jpg" alt="Map: the track of a trip" width="1147" height="632" loading="lazy"></a><figcaption>Map: the track of a trip</figcaption></figure>
+            <figure class="pro-shot"><a href="fleetdesk/en-3.jpg" target="_blank" rel="noopener"><img src="fleetdesk/en-3.jpg" alt="Jobs: the list and the card of a job" width="1147" height="632" loading="lazy"></a><figcaption>Jobs: the list and the card of a job</figcaption></figure>
+            <figure class="pro-shot"><a href="fleetdesk/en-4.jpg" target="_blank" rel="noopener"><img src="fleetdesk/en-4.jpg" alt="Status feed: what every driver is doing" width="1147" height="632" loading="lazy"></a><figcaption>Status feed: what every driver is doing</figcaption></figure>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 border-t border-gray-200">
+        <div class="container mx-auto px-6 max-w-5xl">
+            <h2 class="text-3xl font-bold text-gray-900 mb-8 pb-2 border-b-2 border-orange-500 inline-block">What is in the window</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <div class="pro-card"><h3 class="text-xl font-bold text-gray-900 mb-2"><i class="fa-solid fa-truck text-orange-500 me-2" aria-hidden="true"></i>Vehicles</h3><p class="text-gray-700">Every vehicle in one list: driver, trailer, current job, where it is heading and the latest status.</p></div>
+                <div class="pro-card"><h3 class="text-xl font-bold text-gray-900 mb-2"><i class="fa-solid fa-map-location-dot text-orange-500 me-2" aria-hidden="true"></i>Map</h3><p class="text-gray-700">The latest position and the trip&#x27;s track of drivers who share their location with the company. Only during work for the company.</p></div>
+                <div class="pro-card"><h3 class="text-xl font-bold text-gray-900 mb-2"><i class="fa-solid fa-clipboard-list text-orange-500 me-2" aria-hidden="true"></i>Jobs</h3><p class="text-gray-700">Client, driver, tractor and trailer, cargo, price, stops and the document. The job goes to the driver&#x27;s phone.</p></div>
+                <div class="pro-card"><h3 class="text-xl font-bold text-gray-900 mb-2"><i class="fa-solid fa-list-check text-orange-500 me-2" aria-hidden="true"></i>Status feed</h3><p class="text-gray-700">Driving, loaded, unloading, overnight stop: who, when and where.</p></div>
+                <div class="pro-card"><h3 class="text-xl font-bold text-gray-900 mb-2"><i class="fa-solid fa-calendar-days text-orange-500 me-2" aria-hidden="true"></i>Diary</h3><p class="text-gray-700">The month by days: drafts, sent and done jobs.</p></div>
+                <div class="pro-card"><h3 class="text-xl font-bold text-gray-900 mb-2"><i class="fa-solid fa-screwdriver-wrench text-orange-500 me-2" aria-hidden="true"></i>Service and inspection</h3><p class="text-gray-700">Deadlines by date, mileage or engine hours. Overdue ones come first.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-white py-16 border-t border-gray-200">
+        <div class="container mx-auto px-6 max-w-3xl">
+            <h2 class="text-3xl font-bold text-gray-900 mb-8 pb-2 border-b-2 border-orange-500 inline-block">How to start</h2>
+            <ol class="fd-steps text-lg text-gray-700 mb-4">
+                <li>Create a company in VecturaBook on your phone: “Create a company”.</li>
+                <li>Install FleetDesk and press “VecturaBook cloud”.</li>
+                <li>Enter the email of your VecturaBook account and the code from the email. The window remembers this computer.</li>
+            </ol>
+            <p class="pro-note">Company management needs the internet.</p>
+        </div>
+    </section>
+
+    <section id="smartscreen" class="py-16 border-t border-gray-200">
+        <div class="container mx-auto px-6 max-w-3xl">
+            <h2 class="text-3xl font-bold text-gray-900 mb-8 pb-2 border-b-2 border-orange-500 inline-block">Windows will show a warning</h2>
+            <p class="text-lg text-gray-700 mb-4">FleetDesk does not have a publisher&#x27;s signature yet, so Windows does not know who released the file. On the first start SmartScreen shows “Windows protected your PC”.</p>
+            <p class="text-lg text-gray-700 mb-4">If you downloaded the file from this page, press “More info”, then “Run anyway”. The browser may also ask whether to keep the file.</p>
+            <p class="text-lg text-gray-700 mb-4">If in doubt, compare the file&#x27;s SHA-256 with the one below. If it differs, do not run the file.</p>
+            <p class="pro-note">In PowerShell:</p>
+            <pre class="fd-sum" dir="ltr">Get-FileHash FleetDesk-win-x64-0.7.5-setup.exe
+64bd4d2da274af196403e111360b4e67dc2656016e4e727e5b5459b206055a69</pre>
+        </div>
+    </section>
+
+    <section class="bg-white py-16 border-t border-gray-200">
+        <div class="container mx-auto px-6 max-w-3xl">
+            <h2 class="text-3xl font-bold text-gray-900 mb-8 pb-2 border-b-2 border-orange-500 inline-block">Mac</h2>
+            <p class="text-lg text-gray-700 mb-8">The Mac version is not here yet: it needs Apple&#x27;s signature. Without it macOS blocks a program downloaded from a website, and we do not want to ask you to get around that protection.</p>
+            <h2 class="text-3xl font-bold text-gray-900 mb-8 pb-2 border-b-2 border-orange-500 inline-block">Questions</h2>
+            <p class="text-lg text-gray-700">Write to us: <a href="mailto:support@vecturabook.com?subject=FleetDesk" class="text-orange-600 hover:underline">support@vecturabook.com</a></p>
+        </div>
+    </section>
+
+    <footer class="bg-gray-900 text-white py-10">
+        <div class="container mx-auto px-6 text-center text-sm flex flex-wrap justify-center gap-6">
+            <a href="index.html" class="text-gray-400 hover:text-orange-400 transition">VecturaBook for drivers</a>
+            <a href="privacy.html" class="text-gray-400 hover:text-orange-400 transition">Privacy Policy</a>
+            <a href="mailto:support@vecturabook.com" class="text-gray-400 hover:text-orange-400 transition">support@vecturabook.com</a>
+        </div>
+    </footer>
+</body>
+</html>

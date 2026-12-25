@@ -637,10 +637,35 @@ for p, (must, banned) in PRO_CLOUD.items():
         bad.append("вернулось «%s»" % banned)
     say(not bad, "%s сервер%s" % (p, ("  <- " + "; ".join(bad)) if bad else ": своя инфраструктура или наш облачный"))
 
+print("\n[4.10] FleetDesk: три языка, одна версия, ссылки на файлы живы и той же длины, про предупреждение Windows сказано, снимки на месте (German 25.12.2026)")
+DESK = {"fleetdesk.html": ("en", "Run anyway"), "fleetdesk-ru.html": ("ru", "Выполнить в любом случае"), "fleetdesk-he.html": ("he", "הפעל בכל זאת")}
+desk_seen = set()
+for p, (lang, warn) in DESK.items():
+    raw = fetch(p) or ""
+    links = re.findall(r'href="(https://fleet\.vecturabook\.com/download/[^"]+)"', raw)
+    vers = set(re.findall(r"\d+\.\d+\.\d+", " ".join(links)))
+    desk_seen.add(tuple(links))
+    bad = []
+    if 'lang="%s"' % lang not in raw: bad.append("язык страницы не %s" % lang)
+    if len(links) != 2 or len(vers) != 1: bad.append("ссылок %d, версий %s" % (len(links), sorted(vers)))
+    if "SmartScreen" not in raw or warn not in raw: bad.append("не сказано про предупреждение Windows")
+    if len(re.findall(r'src="fleetdesk/%s-\d\.jpg"' % lang, raw)) != 4: bad.append("снимков не четыре")
+    found = [a for a in HOW_MADE if re.search(r"(?<!\w)" + re.escape(a), raw.lower())]
+    if found: bad.append("как сделана программа: " + ", ".join(found))
+    say(not bad, "%s%s" % (p, ("  <- " + "; ".join(bad)) if bad else ": на месте"))
+say(len(desk_seen) == 1, "ссылки на трёх языках одни и те же")
+for url in sorted({u for links in desk_seen for u in links}):
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, method="HEAD", headers={"User-Agent": "site-check"}), timeout=30) as r:
+            size = int(r.headers.get("Content-Length") or 0)
+        say(size > 5_000_000, "%s отдаётся, %d байт" % (url.rsplit("/", 1)[1], size))
+    except Exception as x:
+        say(False, "%s не отдаётся: %s" % (url.rsplit("/", 1)[1], x))
+
 print("\n[4.9] безопасность страниц: одна политика CSP (tools/site_security.py), чужих скриптов нет (Tailwind — свой tailwind.css, EmailJS снят), чужие стили с SRI, встроенного кода нет, у каждого класса есть правило (аудит, German 28.11.2026)")
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools"))
 import site_security
-SEC_PAGES = PAGES + ["pro.html", "pro-ru.html", "pro-he.html"]
+SEC_PAGES = PAGES + ["pro.html", "pro-ru.html", "pro-he.html"] + list(DESK)
 if LOCAL:
     SEC_PAGES = sorted(set(SEC_PAGES) | {f for f in os.listdir(LOCAL) if f.endswith(".html")})
 sec_bad = site_security.check(None, fetch, SEC_PAGES)

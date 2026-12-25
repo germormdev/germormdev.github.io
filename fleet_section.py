@@ -52,6 +52,7 @@ T = {
     more="More than 10 trucks — by arrangement: ",
     pay="You can buy the company subscription in the version from Google Play or the App Store.",   # fleet_billing_no_store
     shots_h="Screenshots",
+    desk=('Company on a computer — the dispatcher window FleetDesk: ', 'fleetdesk.html', 'FleetDesk for Windows and Linux'),
     guide="How to set up a company and work with it — the guide for the company: ", guide_web="Guide on help.vecturabook.com",   # руководство: site_links.fleet_guide
 ),
 "ru": dict(
@@ -88,6 +89,7 @@ T = {
     more="Более 10 машин — по договорённости: ",
     pay="Оплатить фирму можно в версии из Google Play или App Store.",
     shots_h="Снимки экранов",
+    desk=('Фирма на компьютере — окно диспетчера FleetDesk: ', 'fleetdesk-ru.html', 'FleetDesk для Windows и Linux'),
     guide="Как завести фирму и работать с ней — руководство для фирмы: ", guide_web="Руководство на help.vecturabook.com",   # руководство: site_links.fleet_guide
 ),
 "he": dict(
@@ -124,6 +126,7 @@ T = {
     more="יותר מ-10 משאיות — בהסכמה: ",
     pay="אפשר לקנות מנוי לחברה בגרסה מ-Google Play או מ-App Store.",
     shots_h="צילומי מסך",
+    desk=('החברה על המחשב — חלון הסדרן FleetDesk: ', 'fleetdesk-he.html', 'FleetDesk ל-Windows ול-Linux'),
     guide="איך פותחים חברה ואיך עובדים איתה — מדריך לחברה: ", guide_web="המדריך ב-help.vecturabook.com",   # руководство: site_links.fleet_guide
 ),
 }
@@ -205,6 +208,7 @@ def section(lang):
                 <p class="text-gray-700">{t["pay"]}</p>
             </div>
             <p class="text-gray-700 mt-6"><i class="fa-solid fa-book-open text-orange-500" aria-hidden="true"></i> {t["guide"]}<a href="{guide[0]}" target="_blank" rel="noopener" class="text-orange-600 hover:underline">{t["guide_web"]}</a> · <a href="{guide[1]}" target="_blank" rel="noopener" class="text-orange-600 hover:underline" dir="ltr">PDF</a></p>
+            <p class="text-gray-700 mt-3"><i class="fa-solid fa-desktop text-orange-500" aria-hidden="true"></i> {t["desk"][0]}<a href="{t["desk"][1]}" class="text-orange-600 hover:underline">{t["desk"][2]}</a></p>
         </div>
     </section>
     <!-- fleet:end -->'''
