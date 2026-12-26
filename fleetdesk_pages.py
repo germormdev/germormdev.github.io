@@ -4,13 +4,14 @@
 Файлы лежат на облаке: fleet.vecturabook.com/download/ — версия и суммы ниже меняются вместе с ними."""
 import html, re, sys
 from pathlib import Path
+from month_block import block as month_block
 
 SITE = Path(sys.argv[1])
 PAGES = {"en": ("pro.html", "fleetdesk.html"), "ru": ("pro-ru.html", "fleetdesk-ru.html"), "he": ("pro-he.html", "fleetdesk-he.html")}
-V = "0.7.5"
+V = "0.8.0"
 WHERE = "https://fleet.vecturabook.com/download/"
-FILES = {"win": (f"FleetDesk-win-x64-{V}-setup.exe", 14595081, "64bd4d2da274af196403e111360b4e67dc2656016e4e727e5b5459b206055a69"),
-         "deb": (f"fleetdesk_{V}_amd64.deb", 12432680, "e3714434acd4dbbc6bfeed87df61861c53268b6152aad5ba26b0639b4a916332")}
+FILES = {"win": (f"FleetDesk-win-x64-{V}-setup.exe", 14610502, "3539b5a2314636e30370ba183f6e83ac353913c84c6a807b54db17ff629fb471"),
+         "deb": (f"fleetdesk_{V}_amd64.deb", 12446344, "535c3c2095f86c53759812da6f18c66562a07159969bacd8eb7a1a6786173418")}
 SHOT = (1147, 632)
 
 T = {
@@ -135,6 +136,12 @@ def body(lang):
         </div>
         <p class="pro-note mx-auto">{e(t["under"].format(v=V))} <a href="#smartscreen" class="text-orange-600 hover:underline">{e(t["warn_h"])}</a></p>
     </header>
+
+    <section class="py-16 border-t border-gray-200">
+        <div class="container mx-auto px-6 max-w-5xl">
+{month_block(lang, f'h2 class="{h2}"', " " * 12, desk=True)}
+        </div>
+    </section>
 
     <section class="bg-white py-16 border-t border-gray-200">
         <div class="container mx-auto px-6 max-w-5xl">

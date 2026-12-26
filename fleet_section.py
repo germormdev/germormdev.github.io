@@ -9,6 +9,7 @@ VecturaBook Pro). Слова программы — строки app/src/main/re
 import html, re, sys
 from site_links import fleet_guide
 from pathlib import Path
+from month_block import block as month_block
 
 SITE = Path(sys.argv[1] if len(sys.argv) > 1 else ".")
 PAGES = {"en": "index.html", "ru": "ru.html", "he": "he.html"}
@@ -175,6 +176,9 @@ def section(lang):
     <section id="fleet" data-fleet="{lang}" class="container mx-auto px-6 mb-14 max-w-4xl">
         <div class="bg-white border border-gray-200 rounded-2xl p-4 md:p-8 shadow-sm">
             <h2 class="text-3xl font-bold text-gray-900 mb-4 pb-2 border-b-2 border-orange-500 inline-block"><i class="fa-solid fa-truck-ramp-box text-orange-500" aria-hidden="true"></i> {t["title"]}</h2>
+            <div class="mb-10">
+{month_block(lang, 'h3 class="text-2xl font-bold text-gray-900 mb-4"', " " * 16)}
+            </div>
             <p class="text-lg text-gray-700 mb-8">{t["lead"]}</p>
             <div class="grid md:grid-cols-2 gap-8 mb-10">
                 <div>
