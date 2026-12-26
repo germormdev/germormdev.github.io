@@ -8,10 +8,10 @@ from month_block import block as month_block
 
 SITE = Path(sys.argv[1])
 PAGES = {"en": ("pro.html", "fleetdesk.html"), "ru": ("pro-ru.html", "fleetdesk-ru.html"), "he": ("pro-he.html", "fleetdesk-he.html")}
-V = "0.8.0"
+V = "0.8.1"
 WHERE = "https://fleet.vecturabook.com/download/"
-FILES = {"win": (f"FleetDesk-win-x64-{V}-setup.exe", 14610502, "3539b5a2314636e30370ba183f6e83ac353913c84c6a807b54db17ff629fb471"),
-         "deb": (f"fleetdesk_{V}_amd64.deb", 12446344, "535c3c2095f86c53759812da6f18c66562a07159969bacd8eb7a1a6786173418")}
+FILES = {"win": (f"FleetDesk-win-x64-{V}-setup.exe", 14609495, "26128e13dd8923641ceb15cc11a5251ca819cb176a6ec82e9f2623e6a2aea547"),
+         "deb": (f"fleetdesk_{V}_amd64.deb", 12439644, "07b49e642a05d28e7aa9eb4668f426fec9c8535eed648568d7356b9e64323917")}
 SHOT = (1147, 632)
 
 T = {
